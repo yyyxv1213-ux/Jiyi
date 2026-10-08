@@ -1,0 +1,26 @@
+# ---------- Java / Maven ----------
+*.class
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# ---------- 前端 ----------
+node_modules/
+dist/
+unpackage/
+.hbuilderx/
+
+# ---------- IDE ----------
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# ---------- 系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 日志 / 临时 ----------
+logs/
+*.log
+*.tmp
