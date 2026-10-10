@@ -1,0 +1,22 @@
+# h2 演示环境：没装 mysql 也能跑，内存库 + Flyway 自动建表
+# 缺点很明显——重启就清空，只适合演示和联调
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:jiyi;DB_CLOSE_DELAY=-1;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    encoding: UTF-8
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+logging:
+  level:
+    com.jiyi: info
+    org.flywaydb: info
