@@ -29,8 +29,8 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
  * 演示数据初始化。
@@ -130,9 +130,14 @@ public class DataInitializer implements ApplicationRunner {
             growthSum += values[i];
 
             // 每条挂一个标签，隔几条多挂一个，标签云看起来才有层次
-            recordTagMapper.insert(new RecordTag(record.getId(), tagPool[i % tagPool.length]));
+            // 用 set 去个重，不然主标签正好是复盘的时候会插两条一样的，撞唯一索引
+            Set<Long> tagIds = new LinkedHashSet<>();
+            tagIds.add(tagPool[i % tagPool.length]);
             if (i % 3 == 0) {
-                recordTagMapper.insert(new RecordTag(record.getId(), tagReview));
+                tagIds.add(tagReview);
+            }
+            for (Long tagId : tagIds) {
+                recordTagMapper.insert(new RecordTag(record.getId(), tagId));
             }
         }
 
