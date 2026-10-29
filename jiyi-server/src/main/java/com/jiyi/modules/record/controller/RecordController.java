@@ -3,6 +3,7 @@ package com.jiyi.modules.record.controller;
 import com.jiyi.common.PageResult;
 import com.jiyi.common.Result;
 import com.jiyi.modules.record.RecordService;
+import com.jiyi.modules.record.dto.HeatmapCell;
 import com.jiyi.modules.record.dto.RecordQuery;
 import com.jiyi.modules.record.dto.RecordRequest;
 import com.jiyi.modules.record.dto.RecordVO;
@@ -17,6 +18,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @Tag(name = "成长记录")
 @RestController
@@ -45,6 +48,12 @@ public class RecordController {
     @GetMapping("/{id}")
     public Result<RecordVO> detail(@PathVariable Long id) {
         return Result.ok(recordService.detail(id));
+    }
+
+    @Operation(summary = "近一年成长热力图")
+    @GetMapping("/heatmap")
+    public Result<List<HeatmapCell>> heatmap() {
+        return Result.ok(recordService.heatmap());
     }
 
     @Operation(summary = "编辑记录")

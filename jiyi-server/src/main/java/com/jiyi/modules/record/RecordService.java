@@ -17,6 +17,8 @@ import com.jiyi.mapper.TagMapper;
 import com.jiyi.modules.record.dto.RecordQuery;
 import com.jiyi.modules.record.dto.RecordRequest;
 import com.jiyi.modules.record.dto.RecordVO;
+import com.jiyi.modules.record.dto.DailyGrowth;
+import com.jiyi.modules.record.dto.HeatmapCell;
 import com.jiyi.modules.tag.dto.TagVO;
 import com.jiyi.security.SecurityUtils;
 import org.springframework.stereotype.Service;
@@ -143,6 +145,36 @@ public class RecordService {
             voList.add(toVO(record, tagMap.get(record.getId())));
         }
         return PageResult.of(page, voList);
+    }
+
+    /**
+     * 近一年的热力图数据。
+     * 数据库只返回有记录的那些天，这里补成完整的 365 天，
+     * 省得前端自己算日期缺口——日历上少一天整个格子会错位。
+     */
+    public List<HeatmapCell> heatmap() {
+        Long uid = SecurityUtils.userId();
+        LocalDate end = LocalDate.now();
+        LocalDate start = end.minusDays(364);
+
+        List<DailyGrowth> dailyList = recordMapper.selectDailyGrowth(uid, start);
+        Map<LocalDate, DailyGrowth> index = new HashMap<>();
+        for (DailyGrowth daily : dailyList) {
+            index.put(daily.getRecordDate(), daily);
+        }
+
+        List<HeatmapCell> cells = new ArrayList<>(365);
+        LocalDate cursor = start;
+        while (!cursor.isAfter(end)) {
+            DailyGrowth daily = index.get(cursor);
+            if (daily == null) {
+                cells.add(new HeatmapCell(cursor, 0, 0));
+            } else {
+                cells.add(new HeatmapCell(cursor, daily.getGrowthSum(), daily.getRecordCount()));
+            }
+            cursor = cursor.plusDays(1);
+        }
+        return cells;
     }
 
     /**
