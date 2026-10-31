@@ -34,6 +34,9 @@ public class Note implements Serializable {
 
     private LocalDateTime publishTime;
 
+    /** 1 表示置顶，列表里排前面 */
+    private Integer pinned;
+
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
@@ -97,6 +100,14 @@ public class Note implements Serializable {
 
     public void setPublishTime(LocalDateTime publishTime) {
         this.publishTime = publishTime;
+    }
+
+    public Integer getPinned() {
+        return pinned;
+    }
+
+    public void setPinned(Integer pinned) {
+        this.pinned = pinned;
     }
 
     public LocalDateTime getCreateTime() {

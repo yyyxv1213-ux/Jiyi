@@ -37,6 +37,9 @@ public class Todo implements Serializable {
 
     private LocalDateTime deadline;
 
+    /** 提前多少分钟提醒，默认半小时 */
+    private Integer remindMinutes;
+
     private Integer done;
 
     private LocalDateTime doneTime;
@@ -112,6 +115,14 @@ public class Todo implements Serializable {
 
     public void setDeadline(LocalDateTime deadline) {
         this.deadline = deadline;
+    }
+
+    public Integer getRemindMinutes() {
+        return remindMinutes;
+    }
+
+    public void setRemindMinutes(Integer remindMinutes) {
+        this.remindMinutes = remindMinutes;
     }
 
     public Integer getDone() {
