@@ -6,6 +6,7 @@ import com.jiyi.modules.note.NoteService;
 import com.jiyi.modules.note.dto.NoteQuery;
 import com.jiyi.modules.note.dto.NoteRequest;
 import com.jiyi.modules.note.dto.NoteVO;
+import com.jiyi.modules.note.dto.PublishRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.validation.annotation.Validated;
@@ -67,5 +68,11 @@ public class NoteController {
     public Result<Void> pin(@PathVariable Long id, @RequestParam Integer pinned) {
         noteService.togglePin(id, pinned);
         return Result.ok();
+    }
+
+    @Operation(summary = "发布笔记，可选同步生成成长记录")
+    @PutMapping("/{id}/publish")
+    public Result<Long> publish(@PathVariable Long id, @RequestBody PublishRequest request) {
+        return Result.ok(noteService.publish(id, request));
     }
 }

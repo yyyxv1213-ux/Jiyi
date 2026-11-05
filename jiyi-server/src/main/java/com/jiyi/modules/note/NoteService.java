@@ -9,20 +9,29 @@ import com.jiyi.common.PageResult;
 import com.jiyi.entity.Note;
 import com.jiyi.entity.NoteBook;
 import com.jiyi.entity.NoteTag;
+import com.jiyi.entity.GrowthRecord;
+import com.jiyi.entity.RecordTag;
+import com.jiyi.entity.SysUser;
 import com.jiyi.entity.Tag;
+import com.jiyi.mapper.GrowthRecordMapper;
 import com.jiyi.mapper.NoteBookMapper;
 import com.jiyi.mapper.NoteMapper;
 import com.jiyi.mapper.NoteTagMapper;
+import com.jiyi.mapper.RecordTagMapper;
+import com.jiyi.mapper.SysUserMapper;
 import com.jiyi.mapper.TagMapper;
 import com.jiyi.modules.note.dto.NoteQuery;
 import com.jiyi.modules.note.dto.NoteRequest;
 import com.jiyi.modules.note.dto.NoteVO;
+import com.jiyi.modules.note.dto.PublishRequest;
 import com.jiyi.modules.tag.dto.TagVO;
 import com.jiyi.security.SecurityUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -43,13 +52,21 @@ public class NoteService {
     private final NoteBookMapper noteBookMapper;
     private final NoteTagMapper noteTagMapper;
     private final TagMapper tagMapper;
+    private final GrowthRecordMapper recordMapper;
+    private final RecordTagMapper recordTagMapper;
+    private final SysUserMapper userMapper;
 
     public NoteService(NoteMapper noteMapper, NoteBookMapper noteBookMapper,
-                       NoteTagMapper noteTagMapper, TagMapper tagMapper) {
+                       NoteTagMapper noteTagMapper, TagMapper tagMapper,
+                       GrowthRecordMapper recordMapper, RecordTagMapper recordTagMapper,
+                       SysUserMapper userMapper) {
         this.noteMapper = noteMapper;
         this.noteBookMapper = noteBookMapper;
         this.noteTagMapper = noteTagMapper;
         this.tagMapper = tagMapper;
+        this.recordMapper = recordMapper;
+        this.recordTagMapper = recordTagMapper;
+        this.userMapper = userMapper;
     }
 
     public PageResult<NoteVO> page(NoteQuery query) {
@@ -150,8 +167,71 @@ public class NoteService {
         noteMapper.updateById(note);
     }
 
-    public Map<Long, List<TagVO>> loadTags(List<Long> noteIds) {
-        if (noteIds == null || noteIds.isEmpty()) {
+    /**
+     * 发布笔记。
+     * 只有从草稿第一次转成发布时才允许同步生成成长记录，
+     * 不然编辑一下点一次发布，成长记录会刷出一堆重复的。
+     */
+    @Transactional
+    public Long publish(Long id, PublishRequest request) {
+        Note note = requireOwn(id);
+        boolean firstPublish = !"published".equals(note.getStatus());
+        if (firstPublish) {
+            note.setStatus("published");
+            note.setPublishTime(LocalDateTime.now());
+            noteMapper.updateById(note);
+        }
+
+        if (!firstPublish || !Boolean.TRUE.equals(request.getSyncToRecord())) {
+            return null;
+        }
+
+        int growth = request.getGrowthValue() == null ? 3 : request.getGrowthValue();
+        int mood = request.getMood() == null ? 3 : request.getMood();
+        // 前端传进来的值还是得收一下，别让越界数据进库
+        growth = Math.max(0, Math.min(10, growth));
+        mood = Math.max(-5, Math.min(5, mood));
+
+        GrowthRecord record = new GrowthRecord();
+        record.setUserId(note.getUserId());
+        record.setContent("发布笔记《" + note.getTitle() + "》" + buildExcerpt(note.getContent()));
+        record.setMood(mood);
+        record.setGrowthValue(growth);
+        record.setRecordDate(LocalDate.now());
+        record.setDeleted(0);
+        recordMapper.insert(record);
+
+        // 笔记上的标签跟着带到记录上，这样按标签聚合的时候两边能串起来
+        List<NoteTag> noteTags = noteTagMapper.selectList(
+                new LambdaQueryWrapper<NoteTag>().eq(NoteTag::getNoteId, note.getId()));
+        for (NoteTag noteTag : noteTags) {
+            recordTagMapper.insert(new RecordTag(record.getId(), noteTag.getTagId()));
+        }
+
+        SysUser user = userMapper.selectById(note.getUserId());
+        if (user != null) {
+            int total = (user.getTotalGrowth() == null ? 0 : user.getTotalGrowth()) + growth;
+            user.setTotalGrowth(total);
+            userMapper.updateById(user);
+        }
+        return record.getId();
+    }
+
+    /**
+     * 正文去掉换行截一小段，生成记录的时候带上，不然记录里全是格式符号。
+     */
+    private String buildExcerpt(String content) {
+        if (!StringUtils.hasText(content)) {
+            return "";
+        }
+        String plain = content.replaceAll("\\s+", " ").trim();
+        if (plain.length() > 40) {
+            return "：" + plain.substring(0, 40) + "...";
+        }
+        return "：" + plain;
+    }
+
+    public Map<Long, List<TagVO>> loadTags(List<Long> noteIds) {        if (noteIds == null || noteIds.isEmpty()) {
             return Collections.emptyMap();
         }
         List<NoteTag> relations = noteTagMapper.selectList(
