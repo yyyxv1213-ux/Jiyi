@@ -172,6 +172,18 @@ public class TodoService {
         }
     }
 
+    /**
+     * 某个目标下挂的待办，目标详情页要用。
+     */
+    public List<TodoVO> listByGoal(Long goalId) {
+        List<Todo> list = todoMapper.selectList(new LambdaQueryWrapper<Todo>()
+                .eq(Todo::getUserId, SecurityUtils.userId())
+                .eq(Todo::getGoalId, goalId)
+                .orderByAsc(Todo::getDone)
+                .orderByAsc(Todo::getDeadline));
+        return toVOList(list, LocalDateTime.now());
+    }
+
     private List<TodoVO> toVOList(List<Todo> todos, LocalDateTime now) {
         if (todos.isEmpty()) {
             return new ArrayList<>();
