@@ -22,4 +22,12 @@ public interface GrowthRecordMapper extends BaseMapper<GrowthRecord> {
             + "WHERE user_id = #{userId} AND deleted = 0 AND record_date >= #{start} "
             + "GROUP BY record_date ORDER BY record_date")
     List<DailyGrowth> selectDailyGrowth(@Param("userId") Long userId, @Param("start") LocalDate start);
+
+    /**
+     * 有记录的那些日期，倒序。
+     * 算连续记录天数用，直接在 sql 里 distinct 掉重复日期，别捞全量记录回来。
+     */
+    @Select("SELECT DISTINCT record_date FROM growth_record "
+            + "WHERE user_id = #{userId} AND deleted = 0 ORDER BY record_date DESC")
+    List<LocalDate> selectRecordDatesDesc(@Param("userId") Long userId);
 }
