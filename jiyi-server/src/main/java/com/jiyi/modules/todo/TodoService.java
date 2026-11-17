@@ -8,10 +8,15 @@ import com.jiyi.common.ErrorCode;
 import com.jiyi.common.PageResult;
 import com.jiyi.entity.Goal;
 import com.jiyi.entity.SysUser;
+import com.jiyi.entity.Tag;
 import com.jiyi.entity.Todo;
+import com.jiyi.entity.TodoTag;
 import com.jiyi.mapper.GoalMapper;
 import com.jiyi.mapper.SysUserMapper;
+import com.jiyi.mapper.TagMapper;
 import com.jiyi.mapper.TodoMapper;
+import com.jiyi.mapper.TodoTagMapper;
+import com.jiyi.modules.tag.dto.TagVO;
 import com.jiyi.modules.todo.dto.TodoQuery;
 import com.jiyi.modules.todo.dto.TodoRequest;
 import com.jiyi.modules.todo.dto.TodoVO;
@@ -41,11 +46,16 @@ public class TodoService {
     private final TodoMapper todoMapper;
     private final GoalMapper goalMapper;
     private final SysUserMapper userMapper;
+    private final TodoTagMapper todoTagMapper;
+    private final TagMapper tagMapper;
 
-    public TodoService(TodoMapper todoMapper, GoalMapper goalMapper, SysUserMapper userMapper) {
+    public TodoService(TodoMapper todoMapper, GoalMapper goalMapper, SysUserMapper userMapper,
+                       TodoTagMapper todoTagMapper, TagMapper tagMapper) {
         this.todoMapper = todoMapper;
         this.goalMapper = goalMapper;
         this.userMapper = userMapper;
+        this.todoTagMapper = todoTagMapper;
+        this.tagMapper = tagMapper;
     }
 
     public PageResult<TodoVO> page(TodoQuery query) {
@@ -105,6 +115,7 @@ public class TodoService {
         todo.setDone(0);
         todo.setDeleted(0);
         todoMapper.insert(todo);
+        saveTodoTags(todo.getId(), uid, request.getTagIds());
         return todo.getId();
     }
 
@@ -122,11 +133,15 @@ public class TodoService {
             todo.setRemindMinutes(request.getRemindMinutes());
         }
         todoMapper.updateById(todo);
+
+        clearTodoTags(id);
+        saveTodoTags(id, todo.getUserId(), request.getTagIds());
     }
 
     @Transactional
     public void delete(Long id) {
         requireOwn(id);
+        clearTodoTags(id);
         todoMapper.deleteById(id);
     }
 
@@ -197,6 +212,9 @@ public class TodoService {
             }
         }
 
+        // 标签也一次批量捞出来
+        Map<Long, List<TagVO>> tagMap = loadTags(todos.stream().map(Todo::getId).collect(Collectors.toList()));
+
         List<TodoVO> result = new ArrayList<>(todos.size());
         for (Todo todo : todos) {
             TodoVO vo = new TodoVO();
@@ -212,6 +230,7 @@ public class TodoService {
             vo.setDone(todo.getDone());
             vo.setDoneTime(todo.getDoneTime());
             vo.setCreateTime(todo.getCreateTime());
+            vo.setTags(tagMap.getOrDefault(todo.getId(), new ArrayList<>()));
             boolean overdue = todo.getDeadline() != null
                     && (todo.getDone() == null || todo.getDone() == 0)
                     && todo.getDeadline().isBefore(now);
@@ -219,6 +238,69 @@ public class TodoService {
             result.add(vo);
         }
         return result;
+    }
+
+    /**
+     * 某个标签下的待办，标签聚合页用。
+     */
+    public List<TodoVO> listByTag(Long tagId, int limit) {
+        Long uid = SecurityUtils.userId();
+        List<TodoTag> relations = todoTagMapper.selectList(
+                new LambdaQueryWrapper<TodoTag>().eq(TodoTag::getTagId, tagId));
+        if (relations.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<Long> ids = relations.stream().map(TodoTag::getTodoId).distinct().collect(Collectors.toList());
+        int safeLimit = Math.max(1, Math.min(limit, 50));
+        List<Todo> todos = todoMapper.selectList(new LambdaQueryWrapper<Todo>()
+                .eq(Todo::getUserId, uid)
+                .in(Todo::getId, ids)
+                .orderByAsc(Todo::getDone)
+                .orderByDesc(Todo::getId)
+                .last("LIMIT " + safeLimit));
+        return toVOList(todos, LocalDateTime.now());
+    }
+
+    private Map<Long, List<TagVO>> loadTags(List<Long> todoIds) {
+        Map<Long, List<TagVO>> result = new HashMap<>();
+        if (todoIds == null || todoIds.isEmpty()) {
+            return result;
+        }
+        List<TodoTag> relations = todoTagMapper.selectList(
+                new LambdaQueryWrapper<TodoTag>().in(TodoTag::getTodoId, todoIds));
+        if (relations.isEmpty()) {
+            return result;
+        }
+        Set<Long> tagIds = relations.stream().map(TodoTag::getTagId).collect(Collectors.toSet());
+        Map<Long, Tag> tagIndex = new HashMap<>();
+        for (Tag tag : tagMapper.selectBatchIds(tagIds)) {
+            tagIndex.put(tag.getId(), tag);
+        }
+        for (TodoTag relation : relations) {
+            Tag tag = tagIndex.get(relation.getTagId());
+            if (tag == null) {
+                continue;
+            }
+            result.computeIfAbsent(relation.getTodoId(), k -> new ArrayList<>())
+                    .add(new TagVO(tag.getId(), tag.getName(), tag.getColor()));
+        }
+        return result;
+    }
+
+    private void saveTodoTags(Long todoId, Long uid, List<Long> tagIds) {
+        if (tagIds == null || tagIds.isEmpty()) {
+            return;
+        }
+        List<Tag> ownTags = tagMapper.selectList(new LambdaQueryWrapper<Tag>()
+                .eq(Tag::getUserId, uid)
+                .in(Tag::getId, new ArrayList<>(new java.util.HashSet<>(tagIds))));
+        for (Tag tag : ownTags) {
+            todoTagMapper.insert(new TodoTag(todoId, tag.getId()));
+        }
+    }
+
+    private void clearTodoTags(Long todoId) {
+        todoTagMapper.delete(new LambdaQueryWrapper<TodoTag>().eq(TodoTag::getTodoId, todoId));
     }
 
     private Todo requireOwn(Long id) {

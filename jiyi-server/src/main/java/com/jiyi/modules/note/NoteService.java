@@ -168,6 +168,32 @@ public class NoteService {
     }
 
     /**
+     * 某个标签下的笔记，标签聚合页用。
+     */
+    public List<NoteVO> listByTag(Long tagId, int limit) {
+        Long uid = SecurityUtils.userId();
+        List<NoteTag> relations = noteTagMapper.selectList(
+                new LambdaQueryWrapper<NoteTag>().eq(NoteTag::getTagId, tagId));
+        if (relations.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<Long> ids = relations.stream().map(NoteTag::getNoteId).distinct().collect(Collectors.toList());
+        int safeLimit = Math.max(1, Math.min(limit, 50));
+        List<Note> notes = noteMapper.selectList(new LambdaQueryWrapper<Note>()
+                .eq(Note::getUserId, uid)
+                .in(Note::getId, ids)
+                .orderByDesc(Note::getUpdateTime)
+                .last("LIMIT " + safeLimit));
+
+        Map<Long, List<TagVO>> tagMap = loadTags(notes.stream().map(Note::getId).collect(Collectors.toList()));
+        List<NoteVO> result = new ArrayList<>(notes.size());
+        for (Note note : notes) {
+            result.add(toVO(note, tagMap.get(note.getId())));
+        }
+        return result;
+    }
+
+    /**
      * 发布笔记。
      * 只有从草稿第一次转成发布时才允许同步生成成长记录，
      * 不然编辑一下点一次发布，成长记录会刷出一堆重复的。

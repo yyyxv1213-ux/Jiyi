@@ -30,6 +30,9 @@ public class TodoRequest {
 
     private Long milestoneId;
 
+    /** 挂的标签，可不传 */
+    private java.util.List<Long> tagIds;
+
     public String getTitle() {
         return title;
     }
@@ -84,5 +87,13 @@ public class TodoRequest {
 
     public void setMilestoneId(Long milestoneId) {
         this.milestoneId = milestoneId;
+    }
+
+    public java.util.List<Long> getTagIds() {
+        return tagIds;
+    }
+
+    public void setTagIds(java.util.List<Long> tagIds) {
+        this.tagIds = tagIds;
     }
 }

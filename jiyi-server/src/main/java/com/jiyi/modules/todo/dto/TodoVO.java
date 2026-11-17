@@ -1,6 +1,10 @@
 package com.jiyi.modules.todo.dto;
 
+import com.jiyi.modules.tag.dto.TagVO;
+
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 待办展示结构。
@@ -21,6 +25,7 @@ public class TodoVO {
     private LocalDateTime doneTime;
     private boolean overdue;
     private LocalDateTime createTime;
+    private List<TagVO> tags = new ArrayList<>();
 
     public Long getId() {
         return id;
@@ -124,5 +129,13 @@ public class TodoVO {
 
     public void setCreateTime(LocalDateTime createTime) {
         this.createTime = createTime;
+    }
+
+    public List<TagVO> getTags() {
+        return tags;
+    }
+
+    public void setTags(List<TagVO> tags) {
+        this.tags = tags;
     }
 }

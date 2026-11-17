@@ -148,6 +148,32 @@ public class RecordService {
     }
 
     /**
+     * 某个标签下的记录，标签聚合页要用。
+     */
+    public List<RecordVO> listByTag(Long tagId, int limit) {
+        Long uid = SecurityUtils.userId();
+        List<RecordTag> relations = recordTagMapper.selectList(
+                new LambdaQueryWrapper<RecordTag>().eq(RecordTag::getTagId, tagId));
+        if (relations.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<Long> ids = relations.stream().map(RecordTag::getRecordId).distinct().collect(Collectors.toList());
+        int safeLimit = Math.max(1, Math.min(limit, 50));
+        List<GrowthRecord> records = recordMapper.selectList(new LambdaQueryWrapper<GrowthRecord>()
+                .eq(GrowthRecord::getUserId, uid)
+                .in(GrowthRecord::getId, ids)
+                .orderByDesc(GrowthRecord::getRecordDate)
+                .last("LIMIT " + safeLimit));
+
+        Map<Long, List<TagVO>> tagMap = loadTags(records.stream().map(GrowthRecord::getId).collect(Collectors.toList()));
+        List<RecordVO> result = new ArrayList<>(records.size());
+        for (GrowthRecord record : records) {
+            result.add(toVO(record, tagMap.get(record.getId())));
+        }
+        return result;
+    }
+
+    /**
      * 近一年的热力图数据。
      * 数据库只返回有记录的那些天，这里补成完整的 365 天，
      * 省得前端自己算日期缺口——日历上少一天整个格子会错位。
