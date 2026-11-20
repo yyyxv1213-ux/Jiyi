@@ -24,6 +24,7 @@ import com.jiyi.security.SecurityUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -238,6 +239,22 @@ public class TodoService {
             result.add(vo);
         }
         return result;
+    }
+
+    /**
+     * 某一天完成的待办，时光机用。
+     */
+    public List<TodoVO> listDoneOn(LocalDate date) {
+        Long uid = SecurityUtils.userId();
+        LocalDateTime start = date.atStartOfDay();
+        LocalDateTime end = date.atTime(23, 59, 59);
+        List<Todo> todos = todoMapper.selectList(new LambdaQueryWrapper<Todo>()
+                .eq(Todo::getUserId, uid)
+                .eq(Todo::getDone, 1)
+                .ge(Todo::getDoneTime, start)
+                .le(Todo::getDoneTime, end)
+                .orderByAsc(Todo::getDoneTime));
+        return toVOList(todos, LocalDateTime.now());
     }
 
     /**

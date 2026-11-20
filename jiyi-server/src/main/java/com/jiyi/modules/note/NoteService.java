@@ -168,6 +168,27 @@ public class NoteService {
     }
 
     /**
+     * 某一天创建或发布的笔记，时光机用。
+     */
+    public List<NoteVO> listOnDate(LocalDate date) {
+        Long uid = SecurityUtils.userId();
+        LocalDateTime start = date.atStartOfDay();
+        LocalDateTime end = date.atTime(23, 59, 59);
+        List<Note> notes = noteMapper.selectList(new LambdaQueryWrapper<Note>()
+                .eq(Note::getUserId, uid)
+                .and(w -> w.between(Note::getCreateTime, start, end)
+                        .or(sub -> sub.between(Note::getPublishTime, start, end)))
+                .orderByDesc(Note::getId));
+
+        Map<Long, List<TagVO>> tagMap = loadTags(notes.stream().map(Note::getId).collect(Collectors.toList()));
+        List<NoteVO> result = new ArrayList<>(notes.size());
+        for (Note note : notes) {
+            result.add(toVO(note, tagMap.get(note.getId())));
+        }
+        return result;
+    }
+
+    /**
      * 某个标签下的笔记，标签聚合页用。
      */
     public List<NoteVO> listByTag(Long tagId, int limit) {

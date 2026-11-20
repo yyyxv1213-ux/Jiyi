@@ -148,6 +148,23 @@ public class RecordService {
     }
 
     /**
+     * 某一天的记录，时光机回溯用。
+     */
+    public List<RecordVO> listByDate(LocalDate date) {
+        Long uid = SecurityUtils.userId();
+        List<GrowthRecord> records = recordMapper.selectList(new LambdaQueryWrapper<GrowthRecord>()
+                .eq(GrowthRecord::getUserId, uid)
+                .eq(GrowthRecord::getRecordDate, date)
+                .orderByDesc(GrowthRecord::getId));
+        Map<Long, List<TagVO>> tagMap = loadTags(records.stream().map(GrowthRecord::getId).collect(Collectors.toList()));
+        List<RecordVO> result = new ArrayList<>(records.size());
+        for (GrowthRecord record : records) {
+            result.add(toVO(record, tagMap.get(record.getId())));
+        }
+        return result;
+    }
+
+    /**
      * 某个标签下的记录，标签聚合页要用。
      */
     public List<RecordVO> listByTag(Long tagId, int limit) {
