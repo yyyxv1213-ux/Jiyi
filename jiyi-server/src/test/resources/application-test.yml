@@ -1,0 +1,15 @@
+# 测试环境：内存库，每次跑完就没了，测试之间互不影响
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:jiyi_test;DB_CLOSE_DELAY=-1;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    encoding: UTF-8
+
+jwt:
+  secret: jiyi-test-secret-please-do-not-use-in-prod
+  expire-minutes: 60

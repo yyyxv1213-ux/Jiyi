@@ -38,6 +38,7 @@ import java.util.Set;
  * 已经有 demo 账号就直接跳过，不会重复插。
  */
 @Component
+@org.springframework.context.annotation.Profile("!test")
 public class DataInitializer implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DataInitializer.class);
