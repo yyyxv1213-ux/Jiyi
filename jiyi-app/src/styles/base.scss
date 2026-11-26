@@ -1,0 +1,121 @@
+/* 全局基础样式：只放跨页面复用的东西，页面自己的样式留在页面里 */
+
+page {
+  background-color: $c-bg;
+  color: $c-text;
+  font-size: $fs-md;
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+view,
+text,
+input,
+textarea,
+button {
+  box-sizing: border-box;
+}
+
+/* 通用卡片，几乎所有页面都在用 */
+.card {
+  background-color: $c-surface;
+  border-radius: $radius-lg;
+  padding: $space-lg;
+  box-shadow: $shadow-card;
+}
+
+.card + .card {
+  margin-top: $space-md;
+}
+
+/* 页面主标题 */
+.page-title {
+  font-size: $fs-xl;
+  font-weight: 600;
+  color: $c-text;
+  letter-spacing: 1rpx;
+}
+
+.section-label {
+  font-size: $fs-sm;
+  color: $c-text-muted;
+  letter-spacing: 2rpx;
+  margin-bottom: $space-sm;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-muted {
+  color: $c-text-muted;
+}
+
+.text-secondary {
+  color: $c-text-secondary;
+}
+
+/* 主按钮：h5 和小程序都用 view 模拟，uni 的 button 默认样式太难覆盖 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: $radius-pill;
+  background-color: $c-primary;
+  color: #fff;
+  font-size: $fs-md;
+  letter-spacing: 2rpx;
+
+  &:active {
+    background-color: $c-primary-dark;
+  }
+}
+
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: $radius-pill;
+  background-color: transparent;
+  border: 2rpx solid $c-border;
+  color: $c-text-secondary;
+  font-size: $fs-md;
+}
+
+.btn-primary[disabled],
+.btn-primary.is-disabled {
+  background-color: $c-text-muted;
+}
+
+/* 输入框统一外观 */
+.field {
+  background-color: $c-bg;
+  border-radius: $radius-md;
+  padding: 24rpx 28rpx;
+  font-size: $fs-md;
+  color: $c-text;
+}
+
+.field-placeholder {
+  color: $c-text-muted;
+}
+
+/* 滚动条在 pc 上别太丑 */
+::-webkit-scrollbar {
+  width: 8rpx;
+  height: 8rpx;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(46, 51, 48, 0.15);
+  border-radius: $radius-pill;
+}

@@ -1,0 +1,52 @@
+/* ============================================================
+ * 设计变量
+ * uni.scss 会被 uni-app 自动注入到每个组件的 scss 里，
+ * 所以组件里直接用 $c-primary 这种变量就行，不要再写死色值。
+ * 色板是偏"纸感"的青绿，不是那种一眼 AI 的高饱和渐变。
+ * ============================================================ */
+
+/* 主色：青绿，用在主按钮、选中态、进度条 */
+$c-primary: #5b8c7b;
+$c-primary-dark: #47695c;
+$c-primary-light: #e8f0ec;
+
+/* 辅助色：暖橙，用在警示、逾期、强调数字 */
+$c-accent: #c2703f;
+$c-accent-light: #f8ece4;
+
+/* 中性色 */
+$c-bg: #f6f5f2;
+$c-surface: #ffffff;
+$c-border: #e9e7e2;
+$c-text: #2e3330;
+$c-text-secondary: #6f7873;
+$c-text-muted: #9aa39d;
+
+/* 状态色 */
+$c-success: #4f9a6f;
+$c-danger: #c25a4f;
+
+/* 圆角 */
+$radius-sm: 8rpx;
+$radius-md: 16rpx;
+$radius-lg: 24rpx;
+$radius-pill: 999rpx;
+
+/* 间距 */
+$space-xs: 8rpx;
+$space-sm: 16rpx;
+$space-md: 24rpx;
+$space-lg: 32rpx;
+$space-xl: 48rpx;
+
+/* 字号：整体偏大一点，看着不费劲 */
+$fs-xs: 22rpx;
+$fs-sm: 25rpx;
+$fs-md: 29rpx;
+$fs-lg: 34rpx;
+$fs-xl: 42rpx;
+$fs-xxl: 56rpx;
+
+/* 阴影，别用太重，卡片浮起来一点点就够 */
+$shadow-card: 0 4rpx 20rpx rgba(46, 51, 48, 0.05);
+$shadow-pop: 0 8rpx 32rpx rgba(46, 51, 48, 0.12);
