@@ -1,5 +1,12 @@
 <script setup lang="ts">
-// 应用启动这里暂时没做别的事，全局样式统一在下面的 style 里引入
+import { onLaunch } from '@dcloudio/uni-app'
+import { useUserStore } from '@/stores/user'
+
+onLaunch(() => {
+  // 冷启动先把本地 token 读进来，不然一进首页就被踢去登录页
+  const userStore = useUserStore()
+  userStore.restore()
+})
 </script>
 
 <style lang="scss">
