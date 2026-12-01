@@ -5,6 +5,18 @@
       "style": {
         "navigationBarTitleText": "迹忆"
       }
+    },
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationBarTitleText": "登录"
+      }
+    },
+    {
+      "path": "pages/register/register",
+      "style": {
+        "navigationBarTitleText": "注册"
+      }
     }
   ],
   "globalStyle": {
