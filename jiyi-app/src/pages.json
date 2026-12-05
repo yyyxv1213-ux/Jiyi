@@ -17,6 +17,18 @@
       "style": {
         "navigationBarTitleText": "注册"
       }
+    },
+    {
+      "path": "pages/record/edit",
+      "style": {
+        "navigationBarTitleText": "写记录"
+      }
+    },
+    {
+      "path": "pages/record/detail",
+      "style": {
+        "navigationBarTitleText": "记录详情"
+      }
     }
   ],
   "globalStyle": {
