@@ -29,6 +29,18 @@
       "style": {
         "navigationBarTitleText": "记录详情"
       }
+    },
+    {
+      "path": "pages/note/list",
+      "style": {
+        "navigationBarTitleText": "笔记"
+      }
+    },
+    {
+      "path": "pages/note/edit",
+      "style": {
+        "navigationBarTitleText": "写笔记"
+      }
     }
   ],
   "globalStyle": {
