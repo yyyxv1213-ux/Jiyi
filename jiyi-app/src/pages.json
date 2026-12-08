@@ -41,6 +41,30 @@
       "style": {
         "navigationBarTitleText": "写笔记"
       }
+    },
+    {
+      "path": "pages/todo/todo",
+      "style": {
+        "navigationBarTitleText": "待办"
+      }
+    },
+    {
+      "path": "pages/goal/list",
+      "style": {
+        "navigationBarTitleText": "目标"
+      }
+    },
+    {
+      "path": "pages/goal/detail",
+      "style": {
+        "navigationBarTitleText": "目标详情"
+      }
+    },
+    {
+      "path": "pages/goal/edit",
+      "style": {
+        "navigationBarTitleText": "编辑目标"
+      }
     }
   ],
   "globalStyle": {
@@ -49,4 +73,31 @@
     "navigationBarTextStyle": "black",
     "navigationBarBackgroundColor": "#F6F5F2"
   }
+  // #ifdef MP-WEIXIN
+  ,
+  "tabBar": {
+    "color": "#9AA39D",
+    "selectedColor": "#47695C",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/todo/todo",
+        "text": "待办"
+      },
+      {
+        "pagePath": "pages/note/list",
+        "text": "笔记"
+      },
+      {
+        "pagePath": "pages/goal/list",
+        "text": "目标"
+      }
+    ]
+  }
+  // #endif
 }
