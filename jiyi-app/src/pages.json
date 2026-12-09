@@ -65,6 +65,12 @@
       "style": {
         "navigationBarTitleText": "编辑目标"
       }
+    },
+    {
+      "path": "pages/stats/stats",
+      "style": {
+        "navigationBarTitleText": "统计"
+      }
     }
   ],
   "globalStyle": {
