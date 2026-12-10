@@ -71,6 +71,24 @@
       "style": {
         "navigationBarTitleText": "统计"
       }
+    },
+    {
+      "path": "pages/tag/tag",
+      "style": {
+        "navigationBarTitleText": "标签"
+      }
+    },
+    {
+      "path": "pages/tag/aggregate",
+      "style": {
+        "navigationBarTitleText": "标签聚合"
+      }
+    },
+    {
+      "path": "pages/timemachine/timemachine",
+      "style": {
+        "navigationBarTitleText": "时光机"
+      }
     }
   ],
   "globalStyle": {
