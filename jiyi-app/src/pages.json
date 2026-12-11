@@ -89,6 +89,12 @@
       "style": {
         "navigationBarTitleText": "时光机"
       }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
     }
   ],
   "globalStyle": {
@@ -120,6 +126,10 @@
       {
         "pagePath": "pages/goal/list",
         "text": "目标"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
       }
     ]
   }
