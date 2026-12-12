@@ -473,6 +473,17 @@ function go(path: string) {
   margin-right: $space-sm;
   margin-top: 4rpx;
   flex-shrink: 0;
+  position: relative;
+
+  /* 圆点看着小，实际点按区域往四周放一圈，手机上不至于点不中 */
+  &::before {
+    content: '';
+    position: absolute;
+    left: -16rpx;
+    right: -16rpx;
+    top: -16rpx;
+    bottom: -16rpx;
+  }
 
   &.is-done {
     background-color: $c-primary;

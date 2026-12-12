@@ -141,6 +141,7 @@ import {
 import { useUserStore } from '@/stores/user'
 import { deadlineText } from '@/utils/format'
 import { confirm, toast, vibrate } from '@/utils/ui'
+import { navTo } from '@/utils/nav'
 import type { GoalDetail, MilestoneItem, TodoItem } from '@/types/models'
 
 const userStore = useUserStore()
@@ -251,7 +252,10 @@ function goEdit() {
 }
 
 function goAddTodo() {
-  uni.navigateTo({ url: `/pages/todo/todo?goalId=${goalId.value}` })
+  // 待办页是小程序的 tabBar 页，switchTab 不能带参数，
+  // 只能把目标 id 先存在本地，待办页 onShow 时再取出来
+  uni.setStorageSync('jiyi_todo_goal', goalId.value)
+  navTo('/pages/todo/todo')
 }
 </script>
 
@@ -529,6 +533,15 @@ function goAddTodo() {
   margin-top: 4rpx;
   flex-shrink: 0;
   position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -16rpx;
+    right: -16rpx;
+    top: -16rpx;
+    bottom: -16rpx;
+  }
 
   &.is-done {
     background-color: $c-primary;

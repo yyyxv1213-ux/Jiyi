@@ -6,6 +6,9 @@ page {
   font-size: $fs-md;
   line-height: 1.6;
   font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  /* 窄屏上偶尔有长文本顶出去，横向滚动条一出现整个页面就晃，干脆关掉 */
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 view,

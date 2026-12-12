@@ -1,0 +1,237 @@
+{
+  "version": "1.0",
+  "username": "demo",
+  "exportedAt": "2026-12-14 21:37:47",
+  "totalGrowth": 65,
+  "tags": [
+    {
+      "name": "复盘",
+      "color": "#8A6FA8"
+    },
+    {
+      "name": "学习",
+      "color": "#5B8C7B"
+    },
+    {
+      "name": "生活",
+      "color": "#B08A5A"
+    },
+    {
+      "name": "运动",
+      "color": "#C2703F"
+    },
+    {
+      "name": "阅读",
+      "color": "#4A7C9B"
+    }
+  ],
+  "records": [
+    {
+      "content": "今天给自己放了个假，看了一部电影。",
+      "mood": 5,
+      "growthValue": 2,
+      "recordDate": "2026-12-03",
+      "tags": [
+        "复盘"
+      ]
+    },
+    {
+      "content": "和室友聊了会天，放松了一下，晚上补了英语。",
+      "mood": 2,
+      "growthValue": 5,
+      "recordDate": "2026-12-04",
+      "tags": [
+        "运动"
+      ]
+    },
+    {
+      "content": "复习了数据结构线性表部分，代码也敲了一遍。",
+      "mood": 4,
+      "growthValue": 8,
+      "recordDate": "2026-12-05",
+      "tags": [
+        "阅读",
+        "复盘"
+      ]
+    },
+    {
+      "content": "状态一般，但好歹读了二十页书。",
+      "mood": 1,
+      "growthValue": 3,
+      "recordDate": "2026-12-06",
+      "tags": [
+        "学习"
+      ]
+    },
+    {
+      "content": "整理了一个政治知识点笔记，感觉清爽多了。",
+      "mood": 3,
+      "growthValue": 6,
+      "recordDate": "2026-12-07",
+      "tags": [
+        "复盘"
+      ]
+    },
+    {
+      "content": "英语阅读错两题，长难句还是弱项。",
+      "mood": 0,
+      "growthValue": 4,
+      "recordDate": "2026-12-08",
+      "tags": [
+        "运动",
+        "复盘"
+      ]
+    },
+    {
+      "content": "把上周的错题重新做了一遍，正确率提上来了。",
+      "mood": 4,
+      "growthValue": 9,
+      "recordDate": "2026-12-09",
+      "tags": [
+        "阅读"
+      ]
+    },
+    {
+      "content": "有点静不下心，只看了半小时书，明天补回来。",
+      "mood": -2,
+      "growthValue": 2,
+      "recordDate": "2026-12-10",
+      "tags": [
+        "学习"
+      ]
+    },
+    {
+      "content": "跑步三公里，回来洗个澡继续看书。",
+      "mood": 5,
+      "growthValue": 5,
+      "recordDate": "2026-12-11",
+      "tags": [
+        "复盘"
+      ]
+    },
+    {
+      "content": "专业课第二章看完，做了思维导图。",
+      "mood": 3,
+      "growthValue": 8,
+      "recordDate": "2026-12-12",
+      "tags": [
+        "运动"
+      ]
+    },
+    {
+      "content": "下午做了一套数学真题，错得有点多，晚上把错题过了一遍。",
+      "mood": 1,
+      "growthValue": 7,
+      "recordDate": "2026-12-13",
+      "tags": [
+        "阅读"
+      ]
+    },
+    {
+      "content": "早上六点半起了，背了四十分钟单词，效率还不错。",
+      "mood": 4,
+      "growthValue": 6,
+      "recordDate": "2026-12-14",
+      "tags": [
+        "学习",
+        "复盘"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "数学复习节奏",
+      "content": "# 数学复习节奏\n\n## 现阶段\n\n- 每天一套真题，限时 2 小时\n- 错题当天整理，不隔夜\n\n## 要改的地方\n\n线代还是会算错符号，得单独抽时间练。",
+      "status": "published",
+      "pinned": 0,
+      "notebookName": "备考随记",
+      "tags": []
+    },
+    {
+      "title": "英语长难句拆解",
+      "content": "# 长难句\n\n先找主谓宾，再看从句修饰谁。\n\n> 例：The book that I bought yesterday is interesting.\n\n主语 the book，定语从句修饰 book。",
+      "status": "draft",
+      "pinned": 0,
+      "notebookName": "备考随记",
+      "tags": []
+    }
+  ],
+  "todos": [
+    {
+      "title": "做 2019 年数学真题",
+      "description": null,
+      "priority": "high",
+      "deadline": "2026-12-14 21:00:00",
+      "remindMinutes": 30,
+      "done": 0,
+      "goalName": "考研初试上岸",
+      "tags": []
+    },
+    {
+      "title": "背专业课第三章",
+      "description": null,
+      "priority": "medium",
+      "deadline": "2026-12-15 20:00:00",
+      "remindMinutes": 30,
+      "done": 0,
+      "goalName": "考研初试上岸",
+      "tags": []
+    },
+    {
+      "title": "默写核心概念",
+      "description": null,
+      "priority": "medium",
+      "deadline": "2026-12-16 20:00:00",
+      "remindMinutes": 30,
+      "done": 0,
+      "goalName": "考研初试上岸",
+      "tags": []
+    },
+    {
+      "title": "买一本新的错题本",
+      "description": null,
+      "priority": "low",
+      "deadline": "2026-12-17 18:00:00",
+      "remindMinutes": 30,
+      "done": 0,
+      "goalName": null,
+      "tags": []
+    },
+    {
+      "title": "整理线性代数错题",
+      "description": null,
+      "priority": "high",
+      "deadline": "2026-12-13 21:23:21",
+      "remindMinutes": 30,
+      "done": 1,
+      "goalName": "考研初试上岸",
+      "tags": []
+    }
+  ],
+  "goals": [
+    {
+      "name": "考研初试上岸",
+      "description": "总分冲 380，专业课不能拖后腿",
+      "themeColor": "#5B8C7B",
+      "deadline": "2027-02-12",
+      "status": "doing",
+      "milestones": [
+        {
+          "name": "数学真题过完一遍",
+          "planDate": "2027-01-03",
+          "done": 1
+        },
+        {
+          "name": "专业课背完第二轮",
+          "planDate": "2027-01-23",
+          "done": 0
+        },
+        {
+          "name": "英语作文模板定稿",
+          "planDate": "2027-02-07",
+          "done": 0
+        }
+      ]
+    }
+  ]
+}

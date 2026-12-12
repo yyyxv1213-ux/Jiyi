@@ -285,6 +285,13 @@ onShow(() => {
     const goalId = entryGoalId
     entryGoalId = ''
     openCreate(goalId)
+    return
+  }
+  // 从目标详情过来时，目标 id 存在本地（tabBar 页带不了参数）
+  const pendingGoalId = uni.getStorageSync('jiyi_todo_goal')
+  if (pendingGoalId) {
+    uni.removeStorageSync('jiyi_todo_goal')
+    openCreate(String(pendingGoalId))
   }
 })
 
@@ -542,6 +549,17 @@ async function removeCurrent() {
   margin-right: $space-sm;
   margin-top: 2rpx;
   flex-shrink: 0;
+  position: relative;
+
+  /* 勾选区域扩大到 72rpx 左右，手指按着才舒服 */
+  &::before {
+    content: '';
+    position: absolute;
+    left: -16rpx;
+    right: -16rpx;
+    top: -16rpx;
+    bottom: -16rpx;
+  }
   position: relative;
 
   &.is-done {

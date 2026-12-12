@@ -236,6 +236,8 @@ function handleNav(path: string) {
 
   &__main {
     flex: 1;
+    /* 不加 min-width: 0，内部长内容会把整个 flex 撑宽，右侧就出横向滚动条了 */
+    min-width: 0;
     height: 100vh;
     overflow-y: auto;
   }
@@ -244,6 +246,18 @@ function handleNav(path: string) {
     max-width: 1080px;
     margin: 0 auto;
     padding: 36px 40px 64px;
+  }
+}
+
+/* 1280 这种笔记本常见宽度下，侧栏和内容一起挤，收一点留白 */
+@media (max-width: 1400px) {
+  .pc__sider {
+    width: 216px;
+    padding: 28px 16px;
+  }
+
+  .pc__content {
+    padding: 28px 28px 56px;
   }
 }
 </style>
