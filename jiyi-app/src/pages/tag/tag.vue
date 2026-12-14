@@ -2,10 +2,7 @@
   <PageShell title="标签" back>
     <view class="tags">
       <view class="tags__head">
-        <view>
-          <text class="tags__heading">标签</text>
-          <text class="tags__sub">给记录、笔记、待办贴同一套标签，回头好找</text>
-        </view>
+        <text class="tags__heading">标签</text>
         <view class="tags__add" @click="openCreate">
           <text>＋ 新建</text>
         </view>
@@ -214,13 +211,6 @@ function openAggregate(id: string) {
   font-size: 44rpx;
   font-weight: 600;
   color: $c-text;
-}
-
-.tags__sub {
-  display: block;
-  margin-top: 6rpx;
-  font-size: $fs-sm;
-  color: $c-text-muted;
 }
 
 .tags__add {

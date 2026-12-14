@@ -2,10 +2,7 @@
   <PageShell title="目标">
     <view class="goals">
       <view class="goals__head">
-        <view>
-          <text class="goals__heading">我的目标</text>
-          <text class="goals__sub">定了截止日，倒计时会自己跑</text>
-        </view>
+        <text class="goals__heading">我的目标</text>
         <view class="goals__add" @click="goEdit">
           <text>＋ 新目标</text>
         </view>
@@ -165,13 +162,6 @@ function goEdit() {
   font-size: 44rpx;
   font-weight: 600;
   color: $c-text;
-}
-
-.goals__sub {
-  display: block;
-  margin-top: 6rpx;
-  font-size: $fs-sm;
-  color: $c-text-muted;
 }
 
 .goals__add {

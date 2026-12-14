@@ -2,10 +2,7 @@
   <PageShell title="时光机" back>
     <view class="tm">
       <view class="tm__head">
-        <view>
-          <text class="tm__heading">回到某一天</text>
-          <text class="tm__sub">看看那天写了什么、做完了什么</text>
-        </view>
+        <text class="tm__heading">回到某一天</text>
         <text v-if="!isToday" class="tm__today-link" @click="goToday">回到今天</text>
       </view>
 
@@ -183,13 +180,6 @@ function openNote(id: string) {
   font-size: 44rpx;
   font-weight: 600;
   color: $c-text;
-}
-
-.tm__sub {
-  display: block;
-  margin-top: 6rpx;
-  font-size: $fs-sm;
-  color: $c-text-muted;
 }
 
 .tm__today-link {

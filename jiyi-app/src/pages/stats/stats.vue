@@ -1,10 +1,7 @@
 <template>
   <PageShell title="统计" back>
     <view class="stats">
-      <view class="stats__head">
-        <text class="stats__heading">成长数据</text>
-        <text class="stats__sub">数字不吓人，只是提醒你一直在往前走</text>
-      </view>
+      <text class="stats__heading">成长数据</text>
 
       <view class="stats__overview">
         <StatCard label="总成长值" :value="overview ? overview.totalGrowth : 0" hint="记录和待办都会加" />
@@ -251,21 +248,10 @@ function shortDate(date: string) {
   max-width: 1000px;
 }
 
-.stats__head {
-  display: flex;
-  align-items: baseline;
-  gap: $space-sm;
-}
-
 .stats__heading {
   font-size: 44rpx;
   font-weight: 600;
   color: $c-text;
-}
-
-.stats__sub {
-  font-size: $fs-sm;
-  color: $c-text-muted;
 }
 
 .stats__overview {

@@ -71,7 +71,7 @@
 import { computed, ref } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useUserStore } from '@/stores/user'
-import { goBack, navTo } from '@/utils/nav'
+import { goBack } from '@/utils/nav'
 import { dueTodos } from '@/api/plan'
 
 withDefaults(defineProps<{ title?: string }>(), { title: '' })
@@ -125,7 +125,9 @@ function handleNav(path: string) {
   if (path === activePath.value) {
     return
   }
-  navTo(path)
+  // 侧栏切换算同级跳转，用 reLaunch 把页面栈清掉，
+  // 不然进统计、标签这些页面也会冒出一个返回键，看着很奇怪
+  uni.reLaunch({ url: path })
 }
 
 function handleBack() {
