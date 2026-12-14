@@ -1,5 +1,5 @@
 <template>
-  <PageShell title="统计">
+  <PageShell title="统计" back>
     <view class="stats">
       <view class="stats__head">
         <text class="stats__heading">成长数据</text>

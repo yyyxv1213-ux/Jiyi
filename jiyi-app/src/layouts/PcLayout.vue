@@ -36,16 +36,31 @@
     <view class="pc__main">
       <!-- 窄屏的时候侧栏收进抽屉，这里留一个按钮把它拉出来 -->
       <view class="pc__mobile-bar">
-        <view class="pc__menu" @click="menuOpen = true">
+        <view v-if="canGoBack" class="pc__menu pc__menu--back" @click="handleBack">
+          <view class="pc__back-icon"></view>
+        </view>
+        <view v-else class="pc__menu" @click="menuOpen = true">
           <view class="pc__menu-line"></view>
           <view class="pc__menu-line"></view>
           <view class="pc__menu-line"></view>
         </view>
+
         <text class="pc__mobile-title">{{ title }}</text>
-        <view class="pc__menu-placeholder"></view>
+
+        <view v-if="canGoBack" class="pc__menu" @click="menuOpen = true">
+          <view class="pc__menu-line"></view>
+          <view class="pc__menu-line"></view>
+          <view class="pc__menu-line"></view>
+        </view>
+        <view v-else class="pc__menu-placeholder"></view>
       </view>
 
       <view class="pc__content">
+        <view v-if="canGoBack" class="pc__back-row" @click="handleBack">
+          <view class="pc__back-icon"></view>
+          <text class="pc__back-text">返回</text>
+        </view>
+
         <slot />
       </view>
     </view>
@@ -56,7 +71,7 @@
 import { computed, ref } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useUserStore } from '@/stores/user'
-import { navTo } from '@/utils/nav'
+import { goBack, navTo } from '@/utils/nav'
 import { dueTodos } from '@/api/plan'
 
 withDefaults(defineProps<{ title?: string }>(), { title: '' })
@@ -65,6 +80,7 @@ const userStore = useUserStore()
 const activePath = ref('/pages/index/index')
 const pendingCount = ref(0)
 const menuOpen = ref(false)
+const canGoBack = ref(false)
 
 const navs = [
   { label: '首页', path: '/pages/index/index' },
@@ -90,6 +106,8 @@ onShow(() => {
   if (current) {
     activePath.value = `/${current.route}`
   }
+  // 从列表点进详情才有历史，从侧栏直接切过来的页面不加返回键
+  canGoBack.value = pages.length > 1
   // 侧边栏上给待办挂个数字，扫一眼就知道今天有几件事
   if (userStore.isLogin) {
     dueTodos()
@@ -108,6 +126,11 @@ function handleNav(path: string) {
     return
   }
   navTo(path)
+}
+
+function handleBack() {
+  menuOpen.value = false
+  goBack()
 }
 </script>
 
@@ -269,6 +292,29 @@ function handleNav(path: string) {
   &__mobile-bar {
     display: none;
   }
+
+  &__back-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 6px 2px;
+    font-size: 15px;
+    color: $c-text-secondary;
+    cursor: pointer;
+
+    &:hover {
+      color: $c-primary-dark;
+    }
+  }
+
+  &__back-icon {
+    width: 10px;
+    height: 10px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
 }
 
 /* 1280 这种笔记本常见宽度下，侧栏和内容一起挤，收一点留白 */
@@ -333,6 +379,16 @@ function handleNav(path: string) {
     font-size: 17px;
     font-weight: 600;
     color: $c-text;
+  }
+
+  /* 移动端返回键在顶栏里，内容区这条就不要了 */
+  .pc__back-row {
+    display: none;
+  }
+
+  .pc__menu--back .pc__back-icon {
+    width: 12px;
+    height: 12px;
   }
 
   .pc__sider {

@@ -1,5 +1,5 @@
 <template>
-  <PageShell title="时光机">
+  <PageShell title="时光机" back>
     <view class="tm">
       <view class="tm__head">
         <view>

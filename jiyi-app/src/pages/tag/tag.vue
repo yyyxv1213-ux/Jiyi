@@ -1,5 +1,5 @@
 <template>
-  <PageShell title="标签">
+  <PageShell title="标签" back>
     <view class="tags">
       <view class="tags__head">
         <view>
