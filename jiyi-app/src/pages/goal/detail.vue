@@ -69,7 +69,7 @@
                 <block v-if="item.todoTotal > 0"> · 待办 {{ item.todoDone }}/{{ item.todoTotal }}</block>
               </text>
             </view>
-            <text class="detail__ms-del" @click.stop="removeMilestone(item)">×</text>
+            <text class="detail__ms-del" @click.stop="handleRemoveMilestone(item)">×</text>
           </view>
 
           <view v-if="!goal.milestones.length" class="detail__ms-empty">
@@ -191,7 +191,7 @@ async function markMilestone(item: MilestoneItem) {
   }
 }
 
-async function removeMilestone(item: MilestoneItem) {
+async function handleRemoveMilestone(item: MilestoneItem) {
   const ok = await confirm(`删掉「${item.name}」？下面挂的待办会回到目标上`, '删除里程碑')
   if (!ok) {
     return

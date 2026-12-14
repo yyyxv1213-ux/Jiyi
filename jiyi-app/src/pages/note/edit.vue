@@ -242,6 +242,10 @@ async function handleSave(shouldPublish: boolean) {
     } else {
       toast('已保存', 'success')
     }
+    // 保存完回列表，不然停在编辑页上用户会以为没存上
+    setTimeout(() => {
+      uni.navigateBack({ delta: 1 })
+    }, 500)
   } catch (e) {
     // 提示交给 request
   } finally {
