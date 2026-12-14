@@ -393,7 +393,10 @@ public class DataService {
         noteMapper.delete(new LambdaQueryWrapper<Note>().eq(Note::getUserId, uid));
         noteBookMapper.delete(new LambdaQueryWrapper<NoteBook>().eq(NoteBook::getUserId, uid));
         goalMapper.delete(new LambdaQueryWrapper<Goal>().eq(Goal::getUserId, uid));
-        tagMapper.delete(new LambdaQueryWrapper<Tag>().eq(Tag::getUserId, uid));
+        // 记录之前漏了这一行，清完数据统计里还留着记录数
+        recordMapper.delete(new LambdaQueryWrapper<GrowthRecord>().eq(GrowthRecord::getUserId, uid));
+        // 标签物理删，逻辑删除会和唯一索引打架，导入重建同名标签时直接 500
+        tagMapper.hardDeleteByUser(uid);
         userBadgeMapper.delete(new LambdaQueryWrapper<com.jiyi.entity.UserBadge>()
                 .eq(com.jiyi.entity.UserBadge::getUserId, uid));
     }

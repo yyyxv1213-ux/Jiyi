@@ -113,14 +113,15 @@ public class TagService {
 
     /**
      * 删标签要连带清掉三张中间表，不然会留下指向不存在标签的脏关联。
+     * 标签本身直接物理删除，逻辑删除会占着唯一索引，同名标签就建不回来了。
      */
     @Transactional
     public void delete(Long id) {
-        requireOwn(id);
+        Tag tag = requireOwn(id);
         recordTagMapper.delete(new LambdaQueryWrapper<RecordTag>().eq(RecordTag::getTagId, id));
         noteTagMapper.delete(new LambdaQueryWrapper<NoteTag>().eq(NoteTag::getTagId, id));
         todoTagMapper.delete(new LambdaQueryWrapper<TodoTag>().eq(TodoTag::getTagId, id));
-        tagMapper.deleteById(id);
+        tagMapper.hardDelete(id, tag.getUserId());
     }
 
     public TagAggregateVO aggregate(Long tagId, int limit) {

@@ -13,6 +13,7 @@ import org.springframework.test.web.servlet.MvcResult;
 
 import java.nio.charset.StandardCharsets;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -133,6 +134,59 @@ class CoreFlowTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json("{\"content\":\"越界测试\",\"mood\":9,\"growthValue\":3}")))
                 .andExpect(jsonPath("$.code").value(40001));
+    }
+
+    /**
+     * 标签删掉之后同名再建一次。
+     * 之前标签走逻辑删除，唯一索引还占着名字，第二次建直接撞索引报 500。
+     */
+    @Test
+    void 标签删掉之后还能用同名重建() throws Exception {
+        String username = "u" + System.currentTimeMillis();
+        register(username);
+        String token = login(username, "123456");
+        String auth = "Bearer " + token;
+
+        MvcResult created = mockMvc.perform(post("/api/tags")
+                        .header("Authorization", auth)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json("{\"name\":\"复盘\",\"color\":\"#5B8C7B\"}")))
+                .andExpect(jsonPath("$.code").value(0))
+                .andReturn();
+        String tagId = readData(created);
+
+        mockMvc.perform(delete("/api/tags/" + tagId).header("Authorization", auth))
+                .andExpect(jsonPath("$.code").value(0));
+
+        mockMvc.perform(post("/api/tags")
+                        .header("Authorization", auth)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json("{\"name\":\"复盘\",\"color\":\"#C2703F\"}")))
+                .andExpect(jsonPath("$.code").value(0));
+    }
+
+    /**
+     * 清空数据要连记录一起清，之前漏了记录表，统计里记录数一直挂着。
+     */
+    @Test
+    void 清空数据之后记录和成长值都归零() throws Exception {
+        String username = "u" + System.currentTimeMillis();
+        register(username);
+        String token = login(username, "123456");
+        String auth = "Bearer " + token;
+
+        mockMvc.perform(post("/api/records")
+                        .header("Authorization", auth)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json("{\"content\":\"待清空的记录\",\"mood\":1,\"growthValue\":4}")))
+                .andExpect(jsonPath("$.code").value(0));
+
+        mockMvc.perform(delete("/api/data/all").header("Authorization", auth))
+                .andExpect(jsonPath("$.code").value(0));
+
+        mockMvc.perform(get("/api/stats/overview").header("Authorization", auth))
+                .andExpect(jsonPath("$.data.recordCount").value(0))
+                .andExpect(jsonPath("$.data.totalGrowth").value(0));
     }
 
     private void register(String username) throws Exception {
