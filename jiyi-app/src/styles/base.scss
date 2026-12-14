@@ -122,3 +122,22 @@ button {
   background-color: rgba(46, 51, 48, 0.15);
   border-radius: $radius-pill;
 }
+
+/* #ifdef H5 */
+/*
+ * H5 的 rpx 换算在宽屏上会退回 375 基准，正文实际只有 14px 左右，
+ * 放到电脑屏幕上偏小。这里按屏幕宽度把根字号往上提，整体等比放大；
+ * 900 以下还是手机，不动。写 !important 是因为 uni 运行时把字号写在了 html 行内样式上。
+ */
+@media (min-width: 900px) {
+  html {
+    font-size: 20px !important;
+  }
+}
+
+@media (min-width: 1700px) {
+  html {
+    font-size: 22px !important;
+  }
+}
+/* #endif */

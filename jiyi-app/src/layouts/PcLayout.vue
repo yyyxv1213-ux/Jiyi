@@ -1,6 +1,8 @@
 <template>
   <view class="pc">
-    <view class="pc__sider">
+    <view v-if="menuOpen" class="pc__mask" @click="menuOpen = false"></view>
+
+    <view class="pc__sider" :class="{ 'is-open': menuOpen }">
       <view class="pc__brand">
         <text class="pc__logo">迹忆</text>
         <text class="pc__slogan">把进步攒起来</text>
@@ -32,6 +34,17 @@
     </view>
 
     <view class="pc__main">
+      <!-- 窄屏的时候侧栏收进抽屉，这里留一个按钮把它拉出来 -->
+      <view class="pc__mobile-bar">
+        <view class="pc__menu" @click="menuOpen = true">
+          <view class="pc__menu-line"></view>
+          <view class="pc__menu-line"></view>
+          <view class="pc__menu-line"></view>
+        </view>
+        <text class="pc__mobile-title">{{ title }}</text>
+        <view class="pc__menu-placeholder"></view>
+      </view>
+
       <view class="pc__content">
         <slot />
       </view>
@@ -46,9 +59,12 @@ import { useUserStore } from '@/stores/user'
 import { navTo } from '@/utils/nav'
 import { dueTodos } from '@/api/plan'
 
+withDefaults(defineProps<{ title?: string }>(), { title: '' })
+
 const userStore = useUserStore()
 const activePath = ref('/pages/index/index')
 const pendingCount = ref(0)
+const menuOpen = ref(false)
 
 const navs = [
   { label: '首页', path: '/pages/index/index' },
@@ -87,6 +103,7 @@ onShow(() => {
 })
 
 function handleNav(path: string) {
+  menuOpen.value = false
   if (path === activePath.value) {
     return
   }
@@ -101,7 +118,7 @@ function handleNav(path: string) {
   background-color: $c-bg;
 
   &__sider {
-    width: 240px;
+    width: 248px;
     flex-shrink: 0;
     background-color: #fbfbf9;
     border-right: 1px solid $c-border;
@@ -111,6 +128,7 @@ function handleNav(path: string) {
     position: sticky;
     top: 0;
     height: 100vh;
+    z-index: 60;
   }
 
   &__brand {
@@ -120,7 +138,7 @@ function handleNav(path: string) {
   }
 
   &__logo {
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 700;
     letter-spacing: 6px;
     color: $c-primary;
@@ -128,7 +146,7 @@ function handleNav(path: string) {
 
   &__slogan {
     margin-top: 6px;
-    font-size: 12px;
+    font-size: 13px;
     color: $c-text-muted;
     letter-spacing: 1px;
   }
@@ -176,7 +194,7 @@ function handleNav(path: string) {
   }
 
   &__nav-text {
-    font-size: 14px;
+    font-size: 15px;
     color: $c-text-secondary;
   }
 
@@ -207,12 +225,12 @@ function handleNav(path: string) {
   }
 
   &__avatar {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background-color: $c-primary-light;
     color: $c-primary-dark;
-    font-size: 15px;
+    font-size: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -224,12 +242,12 @@ function handleNav(path: string) {
   }
 
   &__nickname {
-    font-size: 14px;
+    font-size: 15px;
     color: $c-text;
   }
 
   &__growth {
-    font-size: 11px;
+    font-size: 12px;
     color: $c-text-muted;
     margin-top: 2px;
   }
@@ -243,21 +261,115 @@ function handleNav(path: string) {
   }
 
   &__content {
-    max-width: 1080px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 36px 40px 64px;
+    padding: 40px 48px 72px;
+  }
+
+  &__mobile-bar {
+    display: none;
   }
 }
 
 /* 1280 这种笔记本常见宽度下，侧栏和内容一起挤，收一点留白 */
 @media (max-width: 1400px) {
   .pc__sider {
-    width: 216px;
+    width: 228px;
     padding: 28px 16px;
   }
 
   .pc__content {
-    padding: 28px 28px 56px;
+    padding: 32px 32px 56px;
+  }
+}
+
+/*
+ * 平板和手机浏览器：侧栏默认收进抽屉，顶部给一个菜单按钮。
+ * 之前窄屏下侧栏一直占着 240px，内容区被挤得没法看，手机上也没法收起。
+ */
+@media (max-width: 899px) {
+  .pc__mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    height: 56px;
+    padding: 0 12px;
+    background-color: rgba(246, 245, 242, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid $c-border;
+  }
+
+  .pc__menu {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 10px;
+
+    &:active {
+      background-color: $c-primary-light;
+    }
+  }
+
+  .pc__menu-line {
+    width: 20px;
+    height: 2px;
+    border-radius: 1px;
+    background-color: $c-text-secondary;
+  }
+
+  .pc__menu-placeholder {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pc__mobile-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: $c-text;
+  }
+
+  .pc__sider {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 268px;
+    max-width: 82vw;
+    padding-top: 24px;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+
+    &.is-open {
+      transform: translateX(0);
+      box-shadow: 0 0 40px rgba(30, 34, 31, 0.18);
+    }
+  }
+
+  .pc__mask {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(30, 34, 31, 0.38);
+    z-index: 55;
+  }
+
+  .pc__main {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: visible;
+  }
+
+  .pc__content {
+    max-width: none;
+    padding: 16px 16px calc(40px + env(safe-area-inset-bottom));
   }
 }
 </style>

@@ -1,7 +1,7 @@
 <template>
   <view class="shell">
     <!-- #ifdef H5 -->
-    <pc-layout>
+    <pc-layout :title="title">
       <slot />
     </pc-layout>
     <!-- #endif -->
