@@ -13,7 +13,7 @@
           <text class="auth__label">用户名</text>
           <input
             v-model="username"
-            class="field"
+            class="field auth__input"
             placeholder="3 到 32 位，登录用"
             placeholder-class="field-placeholder"
             :maxlength="32"
@@ -24,7 +24,7 @@
           <text class="auth__label">昵称</text>
           <input
             v-model="nickname"
-            class="field"
+            class="field auth__input"
             placeholder="别人怎么称呼你"
             placeholder-class="field-placeholder"
             :maxlength="32"
@@ -35,7 +35,7 @@
           <text class="auth__label">密码</text>
           <input
             v-model="password"
-            class="field"
+            class="field auth__input"
             password
             placeholder="至少 6 位"
             placeholder-class="field-placeholder"
@@ -47,7 +47,7 @@
           <text class="auth__label">确认密码</text>
           <input
             v-model="confirmPassword"
-            class="field"
+            class="field auth__input"
             password
             placeholder="再输一次"
             placeholder-class="field-placeholder"
@@ -187,6 +187,13 @@ function goBackLogin() {
     font-size: $fs-sm;
     color: $c-text-secondary;
     margin-bottom: 10rpx;
+  }
+
+  /* 和登录页一样，给 uni-input 一个确定高度，内部 input 才有可点面积 */
+  &__input {
+    height: 88rpx;
+    line-height: 88rpx;
+    padding: 0 $space-md;
   }
 
   &__submit {

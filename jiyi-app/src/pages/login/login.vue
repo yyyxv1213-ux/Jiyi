@@ -13,7 +13,7 @@
           <text class="auth__label">用户名</text>
           <input
             v-model="username"
-            class="field"
+            class="field auth__input"
             placeholder="输入用户名"
             placeholder-class="field-placeholder"
             :maxlength="32"
@@ -25,7 +25,7 @@
           <text class="auth__label">密码</text>
           <input
             v-model="password"
-            class="field"
+            class="field auth__input"
             password
             placeholder="输入密码"
             placeholder-class="field-placeholder"
@@ -145,6 +145,17 @@ function goRegister() {
     font-size: $fs-sm;
     color: $c-text-secondary;
     margin-bottom: 10rpx;
+  }
+
+  /*
+   * H5 下 uni-input 内部的 input 高度取的是外层容器的 100%，
+   * 只给 .field 的 padding 不给高度，内部 input 会塌成 0，点都点不进去。
+   * 这里显式给高度，顺便把上下 padding 去掉，不然总高会超出。
+   */
+  &__input {
+    height: 88rpx;
+    line-height: 88rpx;
+    padding: 0 $space-md;
   }
 
   &__submit {
